@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { PinGate } from "@/components/tekron/PinGate";
+import { CyberHero3D } from "@/components/tekron/CyberHero3D";
 import { EVENT_LABELS, ntag213PayloadBytes, type TagFeederTeamRow } from "@/lib/tekron/types";
 
 export function TagFeederClient({
@@ -42,8 +43,11 @@ export function TagFeederClient({
     return (
       <PinGate
         title="Tag-Feeder Branch"
-        subtitle="Enter your personal 6-digit holder PIN to search teams and bind NTAG213 tags."
-        accentClass="bg-teal-600 hover:bg-teal-500"
+        subtitle="Enter your personal 6-digit holder PIN to search teams and bind NTAG213 NFC tags."
+        accentClass="bg-teal-400 hover:bg-teal-300 text-slate-950"
+        accentHex="#14f1c5"
+        modelKind="nfc"
+        badgeText="TEKRON 3.0 • NFC DESK"
         onSuccess={() => setAuthed(true)}
       />
     );
@@ -86,25 +90,25 @@ export function TagFeederClient({
   const byteCount = selected ? ntag213PayloadBytes(selected.team_name, selected.leader_name) : 0;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <header className="border-b border-teal-900/60 bg-slate-900 px-6 py-4 flex items-center justify-between">
+    <div className="cyber-bg min-h-screen text-slate-100" style={{ "--tk-accent": "#14f1c5", "--tk-accent-glow": "rgba(20,241,197,0.22)" } as React.CSSProperties}>
+      <header className="border-b border-teal-500/25 bg-slate-950/75 backdrop-blur-md px-6 py-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
         <div>
-          <div className="text-xs font-bold uppercase tracking-widest text-teal-400">
-            Tekron 3.0 &bull; 8th Site (Zero-PII Branch)
+          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-teal-300">
+            TEKRON 3.0 &bull; 8TH SITE &bull; ZERO-PII NFC DESK
           </div>
-          <h1 className="text-xl font-bold">Tag-Feeder Desk</h1>
+          <h1 className="text-xl font-black tracking-tight text-white">Tag-Feeder Desk</h1>
         </div>
         <div className="flex items-center gap-3">
-          <span className="rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-xs font-semibold text-teal-300">
-            Operator: {operator || "Desk"}
+          <span className="rounded-full border border-teal-400/40 bg-teal-500/10 px-3 py-1 font-mono text-[11px] font-bold text-teal-300">
+            OP: {operator || "DESK"}
           </span>
-          <button onClick={logout} className="rounded-lg bg-slate-800 px-3 py-1.5 text-xs hover:bg-slate-700">
-            Lock
+          <button onClick={logout} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-mono text-xs font-bold hover:bg-slate-800 transition">
+            LOCK
           </button>
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl p-6 grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <main className="mx-auto max-w-6xl p-6 grid grid-cols-1 lg:grid-cols-5 gap-6">
         <div className="lg:col-span-3 space-y-4">
           <input
             value={query}
@@ -153,8 +157,16 @@ export function TagFeederClient({
           </div>
         </div>
 
-        <aside className="lg:col-span-2">
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-4 sticky top-6">
+        <aside className="lg:col-span-2 space-y-5">
+          <CyberHero3D
+            kind="nfc"
+            accent="#14f1c5"
+            secondary="#00f0ff"
+            label="NTAG213 DOCK • 3D"
+            sublabel="120-BYTE SAFE PAYLOAD"
+            height={175}
+          />
+          <div className="cyber-card p-5 space-y-4 sticky top-24">
             <h2 className="text-lg font-bold">Write &amp; Bind NTAG213</h2>
             {!selected ? (
               <p className="text-sm text-slate-400">Select a team on the left to prepare its tag payload.</p>
