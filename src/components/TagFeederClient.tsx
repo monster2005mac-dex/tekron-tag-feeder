@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { PinGate } from "@/components/tekron/PinGate";
 import { TekronCard3D } from "@/components/tekron/TekronCard3D";
 import { TekronCoreScene3D } from "@/components/tekron/TekronCoreScene3D";
+import { GameHudShell } from "@/components/tekron/GameHudShell";
 import { EVENT_LABELS, ntag213PayloadBytes, type TagFeederTeamRow } from "@/lib/tekron/types";
 
 export function TagFeederClient({
@@ -89,25 +90,29 @@ export function TagFeederClient({
 
   const byteCount = selected ? ntag213PayloadBytes(selected.team_name, selected.leader_name) : 0;
 
+  const hotbar = [
+    { id: "desk", label: "DESK", code: "NFC", icon: "◈", color: "#2dd4bf", active: true, onSelect: () => {} },
+    { id: "refresh", label: "SYNC", code: "REFRESH", icon: "↻", color: "#22d3ee", onSelect: () => loadTeams(query) },
+  ];
+
   return (
-    <div className="cyber-bg min-h-screen text-slate-100" style={{ "--tk-accent": "#14f1c5", "--tk-accent-glow": "rgba(20,241,197,0.22)" } as React.CSSProperties}>
-      <header className="border-b border-teal-500/25 bg-slate-950/75 backdrop-blur-md px-6 py-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
-        <div>
-          <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-teal-300">
-            TEKRON 3.0 &bull; 8TH SITE &bull; ZERO-PII NFC DESK
-          </div>
-          <h1 className="text-xl font-black tracking-tight text-white">Tag-Feeder Desk</h1>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="rounded-full border border-teal-400/40 bg-teal-500/10 px-3 py-1 font-mono text-[11px] font-bold text-teal-300">
+    <GameHudShell
+      siteName="TAG FEEDER"
+      subtitle={`ZERO-PII NFC DESK • OP: ${operator || "DESK"}`}
+      badge="TEKRON 3.0 // NODE_08"
+      accentHex="#2dd4bf"
+      hotbar={hotbar}
+      headerRight={
+        <>
+          <span className="hidden sm:inline rounded-full border border-teal-400/40 bg-teal-500/10 px-3 py-1 font-terminal text-[11px] font-bold text-teal-300">
             OP: {operator || "DESK"}
           </span>
-          <button onClick={logout} className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-mono text-xs font-bold hover:bg-slate-800 transition">
+          <button onClick={logout} className="rounded border-2 border-slate-500/60 bg-slate-900/80 px-3 py-1.5 font-pixel text-[9px] text-slate-200 hover:bg-slate-800 cursor-pointer">
             LOCK
           </button>
-        </div>
-      </header>
-
+        </>
+      }
+    >
       <main className="mx-auto max-w-6xl p-6 grid grid-cols-1 lg:grid-cols-5 gap-6">
         <div className="lg:col-span-3 space-y-4">
           <input
@@ -244,6 +249,6 @@ export function TagFeederClient({
           </div>
         </aside>
       </main>
-    </div>
+    </GameHudShell>
   );
 }
