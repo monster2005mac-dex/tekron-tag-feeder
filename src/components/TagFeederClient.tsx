@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { PinGate } from "@/components/tekron/PinGate";
+import { TekronCard3D } from "@/components/tekron/TekronCard3D";
+import { TekronCoreScene3D } from "@/components/tekron/TekronCoreScene3D";
 import { EVENT_LABELS, ntag213PayloadBytes, type TagFeederTeamRow } from "@/lib/tekron/types";
 
 export function TagFeederClient({
@@ -43,8 +45,7 @@ export function TagFeederClient({
       <PinGate
         title="Tag-Feeder Branch"
         subtitle="Enter your personal 6-digit holder PIN to search teams and bind NTAG213 NFC tags."
-        accentClass="bg-teal-400 hover:bg-teal-300 text-slate-950"
-        accentHex="#14f1c5"
+        accentHex="#2dd4bf"
         modelKind="nfc"
         badgeText="TEKRON 3.0 • NFC DESK"
         onSuccess={() => setAuthed(true)}
@@ -156,8 +157,15 @@ export function TagFeederClient({
           </div>
         </div>
 
-        <aside className="lg:col-span-2 space-y-5">
-          <div className="cyber-card p-4 space-y-2">
+        <aside className="lg:col-span-2 space-y-5 tk-perspective">
+          <TekronCoreScene3D
+            kind="nfc"
+            accentHex="#2dd4bf"
+            label="NTAG213_DOCK.3D"
+            sublabel="DRAG TO ORBIT"
+            height={185}
+          />
+          <TekronCard3D className="p-4 space-y-2" intensity={7} glowColor="rgba(45,212,191,0.24)">
             <div className="flex items-center justify-between font-terminal text-[10px] uppercase tracking-[0.18em] text-cyan-300 border-b border-purple-500/30 pb-1.5">
               <span>// NTAG213_STATUS.SYS</span>
               <span className="text-emerald-300">READY</span>
@@ -178,7 +186,7 @@ export function TagFeederClient({
             <div className="font-terminal text-[11px] text-violet-300/80">
               Zero PII mode: Team &amp; Leader only.
             </div>
-          </div>
+          </TekronCard3D>
           <div className="cyber-card p-5 space-y-4 sticky top-24">
             <h2 className="text-lg font-bold">Write &amp; Bind NTAG213</h2>
             {!selected ? (
