@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { PinGate } from "@/components/tekron/PinGate";
-import { CyberHero3D } from "@/components/tekron/CyberHero3D";
 import { EVENT_LABELS, ntag213PayloadBytes, type TagFeederTeamRow } from "@/lib/tekron/types";
 
 export function TagFeederClient({
@@ -158,14 +157,28 @@ export function TagFeederClient({
         </div>
 
         <aside className="lg:col-span-2 space-y-5">
-          <CyberHero3D
-            kind="nfc"
-            accent="#14f1c5"
-            secondary="#00f0ff"
-            label="NTAG213 DOCK • 3D"
-            sublabel="120-BYTE SAFE PAYLOAD"
-            height={175}
-          />
+          <div className="cyber-card p-4 space-y-2">
+            <div className="flex items-center justify-between font-terminal text-[10px] uppercase tracking-[0.18em] text-cyan-300 border-b border-purple-500/30 pb-1.5">
+              <span>// NTAG213_STATUS.SYS</span>
+              <span className="text-emerald-300">READY</span>
+            </div>
+            <div className="flex items-center justify-between text-xs font-terminal">
+              <span className="text-violet-300">Safe Payload Limit:</span>
+              <span className="text-white font-bold">120 BYTES</span>
+            </div>
+            <div className="h-2 w-full rounded bg-purple-950 overflow-hidden border border-purple-500/40">
+              <div
+                className="h-full transition-all"
+                style={{
+                  width: `${Math.min(100, Math.round((byteCount / 120) * 100))}%`,
+                  backgroundColor: byteCount <= 120 ? "#22d3ee" : "#f43f5e",
+                }}
+              />
+            </div>
+            <div className="font-terminal text-[11px] text-violet-300/80">
+              Zero PII mode: Team &amp; Leader only.
+            </div>
+          </div>
           <div className="cyber-card p-5 space-y-4 sticky top-24">
             <h2 className="text-lg font-bold">Write &amp; Bind NTAG213</h2>
             {!selected ? (
